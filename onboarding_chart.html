@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madison Page Realty - Client Onboarding Process</title>
+<style>
+    body {
+        font-family: 'Times New Roman', Times, serif, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f8f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background-color: #ffffff;
+        border: 1px solid #d0dfd9;
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 900px;
+        box-shadow: 0 10px 30px rgba(15, 98, 64, 0.04);
+    }
+    
+    /* Clean & Professional Top Header (No Overwhelming Gold Block) */
+    .chart-header {
+        text-align: center;
+        margin-bottom: 35px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e2ece8;
+    }
+    .chart-header h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: normal;
+        color: #000000;
+        letter-spacing: 1.5px;
+    }
+    .chart-header p {
+        margin: 8px 0 0 0;
+        font-size: 14px;
+        color: #8fa39b;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    /* Process Accordion Rows */
+    .accordion-item {
+        margin-bottom: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .accordion-header {
+        background: linear-gradient(to bottom, #167750 0%, #0f6240 100%); /* Exact Brand Match */
+        color: #ffffff;
+        padding: 15px 20px;
+        font-size: 16px;
+        text-align: center;
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        border: 1px solid #0b4b31;
+        border-radius: 4px;
+        transition: filter 0.15s ease;
+    }
+    .accordion-header:hover {
+        filter: brightness(1.08);
+    }
+    
+    /* Subdued Elegant Gold Indicator Arrow */
+    .accordion-header::before {
+        content: '▶';
+        position: absolute;
+        left: 20px;
+        font-size: 11px;
+        color: #dfba53; 
+        transition: transform 0.2s ease;
+    }
+    .accordion-item.active .accordion-header::before {
+        transform: rotate(90deg);
+    }
+    
+    /* Expanded Section Layout */
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: #fafdfc;
+        transition: max-height 0.25s ease-out;
+    }
+    .content-inner {
+        padding: 25px;
+        border: 1px solid #dcece6;
+        border-top: none;
+        color: #2b3330;
+    }
+    
+    .trigger-statement {
+        font-size: 14.5px;
+        font-style: italic;
+        margin-bottom: 20px;
+        background-color: #f1f6f4;
+        padding: 10px 15px;
+        border-left: 3px solid #dfba53;
+    }
+    
+    .inner-section {
+        margin-bottom: 20px;
+    }
+    .inner-section:last-child {
+        margin-bottom: 0;
+    }
+    .section-heading {
+        font-size: 13.5px;
+        font-weight: bold;
+        color: #0f6240;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #e6f0ec;
+        padding-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Required Files Styling */
+    .file-ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .file-li {
+        font-size: 14.5px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        color: #444444;
+    }
+    .file-li::before {
+        content: '📄';
+        margin-right: 10px;
+        font-size: 13px;
+        opacity: 0.7;
+    }
+
+    /* Checklist Layout */
+    .checkbox-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 14.5px;
+    }
+    .checkbox-row input[type="checkbox"] {
+        margin-right: 10px;
+        width: 18px;
+        height: 18px;
+        accent-color: #0f6240;
+        cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"]:checked + label {
+        text-decoration: line-through;
+        color: #9da8a4;
+    }
+    .checkbox-row label {
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="chart-header">
+        <h1>Client Onboarding Process</h1>
+        <p>Operational Pipeline &bull; Seller Workflow</p>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 1 &nbsp; Pre-Appointment (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Inbound lead captured / Listing consultation requested</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Pre-Listing Packet PDF]</li>
+                        <li class="file-li">[Property Tax Record Printout]</li>
+                        <li class="file-li">[Preliminary CMA Report]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p1-1"><label for="p1-1">Send pre-listing packet</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p1-2"><label for="p1-2">Pull preliminary comps / CMA</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p1-3"><label for="p1-3">Confirm appointment details</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p1-4"><label for="p1-4">Research property history and tax records</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 2 &nbsp; Signed Docs (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Listing agreement executed by all parties.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Fully Executed Listing Agreement]</li>
+                        <li class="file-li">[Seller's Property Disclosure Form]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p2-1"><label for="p2-1">Process paperwork in compliance / CRM system</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p2-2"><label for="p2-2">Order yard sign and lockbox setup</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p2-3"><label for="p2-3">Schedule professional photography and videography</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p2-4"><label for="p2-4">Send client "Welcome & Next Steps" onboarding email</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 3 &nbsp; Coming Soon (14 Day Max) (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Signed contract enters "Pre-Market" status.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[MLS Coming Soon Form]</li>
+                        <li class="file-li">[Property Description Text Document]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p3-1"><label for="p3-1">Input partial listing info into MLS as "Coming Soon"</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p3-2"><label for="p3-2">Launch digital teaser marketing and social media ads</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p3-3"><label for="p3-3">Review final staging adjustments with the seller</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p3-4"><label for="p3-4">Network listing details with internal and top local agents</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 4 &nbsp; Active/Showing (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Listing officially goes Live on MLS.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Live MLS Profile Sheet]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p4-1"><label for="p4-1">Configure showing scheduling software (e.g., ShowingTime)</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p4-2"><label for="p4-2">Verify syndication feed to portals (Zillow, Realtor.com, etc.)</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p4-3"><label for="p4-3">Compile and evaluate incoming showing agent feedback</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p4-4"><label for="p4-4">Send weekly market activity and status report to Seller</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 5 &nbsp; Offers (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> First formal offer is received in writing.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Incoming Purchase & Sale Agreement Offer]</li>
+                        <li class="file-li">[Offer Comparison Matrix Sheet]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p5-1"><label for="p5-1">Log terms into offer comparison spreadsheet</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p5-2"><label for="p5-2">Verify buyer's pre-approval letter or proof of funds</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p5-3"><label for="p5-3">Present and review all contract options with Seller</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p5-4"><label for="p5-4">Draft counter-offers or formal rejections as directed</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 6 &nbsp; Inspection (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Purchase contract is mutually accepted/signed.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Buyer's Home Inspection Notice Document]</li>
+                        <li class="file-li">[Official Repair Resolution Addendum]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p6-1"><label for="p6-1">Coordinate home inspector property access with seller</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p6-2"><label for="p6-2">Receive and analyze Buyer's repair request amendment</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p6-3"><label for="p6-3">Gather licensed contractor quotes for requested repairs</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p6-4"><label for="p6-4">Negotiate terms and execute the final repair resolution</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 7 &nbsp; Contract (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Inspection contingency period successfully cleared.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Earnest Money Escrow Deposit Receipt]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p7-1"><label for="p7-1">Deliver fully executed contract to Title Company/Escrow officer</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p7-2"><label for="p7-2">Monitor escrow and secure earnest money deposit confirmation</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p7-3"><label for="p7-3">Confirm Homeowner Association (HOA) documents are delivered</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p7-4"><label for="p7-4">Send critical contract dates and deadlines timeline to seller</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 8 &nbsp; Appraisal (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Buyer's lender formally orders the property valuation.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Certified Real Estate Appraisal Report]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p8-1"><label for="p8-1">Provide appraiser with upgrade sheets and neighborhood comps</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p8-2"><label for="p8-2">Highlight key property values and improvements directly to appraiser</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p8-3"><label for="p8-3">Track appraisal schedule and monitor submission deadline</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p8-4"><label for="p8-4">Address any appraisal value shortfalls or lender conditions immediately</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 9 &nbsp; Moving Prep (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Appraisal contingency successfully cleared.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Utility Disconnect & Account Transfer Sheet]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p9-1"><label for="p9-1">Remind seller to schedule utility disconnects and transfers</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p9-2"><label for="p9-2">Provide seller with guidelines for "broom-clean" transition condition</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p9-3"><label for="p9-3">Verify completion of all agreed-upon inspection repair items</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p9-4"><label for="p9-4">Coordinate final walk-through timing with Buyer's agent</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 10 &nbsp; Clear to Close (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Underwriter issues formal "Clear to Close" clearance.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Final Closing Disclosure (CD) / ALTA Settlement Sheet]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p10-1"><label for="p10-1">Ensure Title Company has finalized the Closing Disclosure / ALTA</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p10-2"><label for="p10-2">Review final numbers and net sheet breakdowns with the seller</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p10-3"><label for="p10-3">Confirm designated closing appointment times for all parties</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p10-4"><label for="p10-4">Remind seller to bring valid ID and check wiring guidelines</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Phase 11 &nbsp; Closing (#)</div>
+        <div class="accordion-content">
+            <div class="content-inner">
+                <div class="trigger-statement"><strong>Phase Trigger:</strong> Scheduled signing day arrives.</div>
+                
+                <div class="inner-section">
+                    <div class="section-heading">Required Phase Files</div>
+                    <ul class="file-ul">
+                        <li class="file-li">[Executed Transfer Deed & Title Docs]</li>
+                        <li class="file-li">[Escrow Wire Funding Confirmation]</li>
+                    </ul>
+                </div>
+
+                <div class="inner-section">
+                    <div class="section-heading">Action Item Checklist</div>
+                    <div class="checkbox-row"><input type="checkbox" id="p11-1"><label for="p11-1">Attend signing or verify successful execution of closing documents</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p11-2"><label for="p11-2">Monitor loan funding status and official deed recordation</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p11-3"><label for="p11-3">Facilitate final key exchange and remove lockbox from property</label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="p11-4"><label for="p11-4">Change MLS status to "Closed" and archive client into past-client database</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const item = header.parentElement;
+            const content = header.nextElementSibling;
+            
+            item.classList.toggle('active');
+            
+            if (item.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = 0;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
